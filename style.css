@@ -1,0 +1,1250 @@
+/* Genel Sayfa Ayarları */
+body {
+   display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background:#0B0B0B; 
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+
+}
+
+/* Ana Kutu (Container) */
+#giris-ekrani {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 30px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    width: 350px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Başlık Tasarımı */
+h1 {
+    color: #1e3c72;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+    border-bottom: 3px solid #f39c12; /* Altın sarısı vurgu */
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Butonların Ortak Stili */
+.ana-buton {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* İkon ve yazı hizası */
+    gap: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: #ffffff;
+    color: #333;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Buton Hover (Üzerine Gelince) Efektleri */
+.ana-buton:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Butonlara Özel Renk Dokunuşları (Hover Durumunda) */
+.ana-buton:nth-child(2):hover { border-left: 5px solid #ff0000; color: #ff0000; } /* Otobüs */
+.ana-buton:nth-child(3):hover { border-left: 5px solid #e74c3c; color: #e74c3c; } /* Eczane */
+.ana-buton:nth-child(4):hover { border-left: 5px solid #27ae60; color: #27ae60; } /* Haberler */
+.ana-buton:nth-child(5):hover { border-left: 5px solid #00aeff; color: #00aeff; } /* yemek */
+.ana-buton:nth-child(6):hover { border-left: 5px solid #1100ff; color: #1100ff; } /* gezi */
+
+/* Tıklama Hissi (Active) */
+.ana-buton:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Simgeleri Biraz Büyütelim */
+.ana-buton::before {
+    font-size: 20px;
+}
+/* Haberler Paneli Genel Stil */
+#haber-panel {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease; /* Açılış efekti */
+}
+
+#haber-panel h2 {
+    color: #2c3e50;
+    font-size: 22px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+#haber-panel h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 3px;
+    background: #27ae60; /* Haberlere özel yeşil vurgu */
+    border-radius: 2px;
+}
+
+/* Haber Listesi Kapsayıcı */
+#haber-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 10px;
+    max-height: 70vh; /* Çok uzun haberlerde kaydırma çubuğu çıkar */
+    overflow-y: auto;
+}
+
+/* Tekil Haber Kartı Tasarımı (JS ile basılacak kısım için) */
+.haber-kart {
+    background: #f8f9fa;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 1px solid #eee;
+    text-align: left;
+}
+
+.haber-kart:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* Geri Dön Butonu */
+.btn-geri {
+    background: #f1f2f6;
+    color: #57606f;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.2s;
+}
+
+.btn-geri:hover {
+    background: #2f3542;
+    color: white;
+}
+
+/* Animasyon */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobilde Daha İyi Görünüm */
+@media (max-width: 480px) {
+    #haber-liste {
+        grid-template-columns: 1fr;
+    }
+}
+/* Eczane Paneli Ana Kapsayıcı */
+#eczane-panel {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+/* Eczane Başlığı (JS ile ekleyecekseniz veya HTML'e koyacaksanız) */
+#eczane-panel h2 {
+    color: #c0392b; /* Sağlık kırmızısı */
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f8d7da;
+    padding-bottom: 10px;
+}
+
+/* Eczane Listesi Alanı */
+#eczane-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* Her Bir Eczane Kartı (JS ile oluşturulacak class) */
+.eczane-kart {
+    background: #fffafa;
+    border: 1px solid #f5e1e1;
+    border-left: 6px solid #e74c3c; /* Sol kenarda kırmızı vurgu */
+    padding: 15px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.eczane-kart:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.1);
+    background: #ffffff;
+}
+
+.eczane-adi {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 18px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.eczane-detay {
+    font-size: 14px;
+    color: #636e72;
+    line-height: 1.5;
+}
+
+.eczane-detay i {
+    margin-right: 8px;
+    color: #e74c3c;
+}
+
+/* Geri Dön Butonu Stilize Edilmiş */
+.btn-geri {
+    background-color: #f8f9fa;
+    color: #2d3436;
+    border: 2px solid #dfe6e9;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.btn-geri:hover {
+    background-color: #2d3436;
+    color: white;
+    border-color: #2d3436;
+}
+
+/* Kaydırma Çubuğu Güzelleştirme */
+#eczane-liste::-webkit-scrollbar {
+    width: 6px;
+}
+#eczane-liste::-webkit-scrollbar-thumb {
+    background: #e74c3c;
+    border-radius: 10px;
+}
+/* Otobüs Paneli Ana Kapsayıcı */
+#otobus-panel {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Mahalle Seçim Başlığı */
+#otobus-panel h3 {
+    color: #2c3e50;
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Mahalle Butonlarının Izgara Düzeni */
+.mahalle-izgara {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Yan yana 2 buton */
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Mahalle Buton Stili */
+.mahalle-btn {
+    background-color: #f7941d; /* Ulaşım Turuncusu */
+    color: white;
+    border: none;
+    padding: 15px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 0 #d37a0d; /* Buton derinliği */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    line-height: 1.2;
+}
+
+.mahalle-btn:hover {
+    background-color: #e68a19;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #d37a0d;
+}
+
+.mahalle-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 0px 0 #d37a0d;
+}
+
+/* Saat Detaylarının Göründüğü Alan */
+/* #durak-detay-liste {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    border: 1px dashed #f7941d;
+    text-align: left;
+    max-height: 400px;
+    overflow-y: auto;
+} */
+
+/* Saatlerin font ayarı (monospace zaten HTML içinde ama CSS ile destekleyelim) */
+#durak-detay-liste span {
+    color: #2c3e50;
+    line-height: 1.8;
+    background: #fff;
+    padding: 2px 5px;
+    border-radius: 4px;
+    display: inline-block;
+    margin: 2px;
+    border: 1px solid #eee;
+}
+
+#durak-detay-liste b {
+    color: #d35400;
+    display: block;
+    margin-top: 15px;
+    font-size: 16px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Geri Dön Butonu Özelleştirme */
+.btn-geri {
+    margin-top: 20px;
+    background: #34495e;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-geri:hover {
+    background: #2c3e50;
+}
+
+/* Mobil Ekranlar İçin Ayar */
+@media (max-width: 400px) {
+    .mahalle-izgara {
+        grid-template-columns: 1fr; /* Mobilde butonlar alt alta */
+    }
+}
+/* --- HABER GETİR BUTONU VE PANEL DÜZENLEME --- */
+#btnHaberGetir {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+#btnHaberGetir:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+    background: linear-gradient(135deg, #2980b9, #3498db);
+}
+
+/* --- ÇIKIŞ MODAL KATMANI (OVERLAY) --- */
+.modal-katman {
+    display: none; /* JS ile açılacak */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(44, 62, 80, 0.85); /* Koyu lacivert transparan */
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+}
+
+/* MODAL CONTAINER */
+.modal-container {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 25px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ÜST RENKLİ ALAN VE AVATAR */
+.modal-ust-resim {
+    background: #f39c12; /* Niğde Güneşi Turuncusu */
+    padding: 30px 0;
+    font-size: 50px;
+}
+
+.avatar-ikon {
+    display: inline-block;
+    animation: wave 2s infinite;
+}
+
+/* MODAL İÇERİK */
+.modal-icerik {
+    padding: 30px 20px;
+}
+
+#modal-baslik {
+    color: #2c3e50;
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+#modal-mesaj {
+    color: #7f8c8d;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* VURGU KUTUSU (ÖZEL HABER ALANI) */
+.vurgu-kutusu {
+    background: #fdf2e9;
+    border: 2px dashed #f39c12;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 12px;
+}
+
+#vurgu-metni {
+    color: #d35400;
+    font-weight: 700;
+    font-style: italic;
+}
+
+/* BUTONLAR */
+.buton-ana {
+    background: #27ae60;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.buton-ana:hover {
+    background: #219150;
+}
+
+.buton-ikincil {
+    background: transparent;
+    color: #bdc3c7;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.buton-ikincil:hover {
+    color: #e74c3c;
+}
+
+/* ANİMASYONLAR */
+@keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-15deg); }
+    40% { transform: rotate(10deg); }
+    60% { transform: rotate(-10deg); }
+}
+/* --- ECZANE PANELİ GENEL DÜZENİ --- */
+/* Eczane Paneli ve Diğer Paneller İçin */
+.panel {
+    background: transparent !important; /* Beyaz arka planı siler */
+    box-shadow: none !important;        /* Varsa gölgeyi kaldırır */
+    border: none !important;           /* Varsa kenarlığı kaldırır */
+    color: white;                      /* Yazıları beyaz yapar ki videonun üstünde görünsün */
+}
+
+/* Eczane Kartları (Eğer içindeki kartlar da beyazsa) */
+.eczane-kart {
+    background: rgba(255, 255, 255, 0.1) !important; /* Çok hafif, cam gibi bir şeffaflık */
+    backdrop-filter: blur(10px);                    /* Arkasını hafif bulanık yapar (estetik durur) */
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Başlıkların rengini güncelle */
+.panel h2, .panel h3 {
+    color: white !important;
+}
+
+/* ECZANE LİSTESİ (GRID YAPISI) */
+#eczane-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Yan yana sığdırır */
+    gap: 20px;
+    padding: 10px;
+    margin-bottom: 30px;
+}
+
+/* ECZANE KARTI */
+#eczane-liste .kart {
+    background: #ffffff;
+    border-left: 5px solid #e74c3c; /* Nöbetçi eczane kırmızı vurgusu */
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+    position: relative;
+}
+
+#eczane-liste .kart:hover {
+    transform: translateY(-5px);
+}
+
+/* ECZANE İSMİ */
+#eczane-liste .isim {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+/* ADRES BİLGİSİ */
+#eczane-liste .adres {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+/* TELEFON BUTONU (TIKLANABİLİR) */
+#eczane-liste .telefon {
+    display: inline-block;
+    background: #27ae60;
+    color: white !important;
+    text-decoration: none;
+    padding: 10px 1px ;
+    border-radius: 8px;
+    font-weight: 600;
+    width: 100%; /* Mobilde tam genişlik */
+    text-align: center;
+    transition: background 0.3s;
+}
+
+#eczane-liste .telefon:hover {
+    background: #219150;
+}
+
+/* GERİ DÖN BUTONU */
+.btn-geri {
+    background: #34495e;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-geri:hover {
+    background: #2c3e50;
+    padding-left: 40px; /* Ok işareti efekti */
+}
+
+/* YÜKLENİYOR YAZISI */
+#eczane-liste p {
+    font-style: italic;
+    color: #95a5a6;
+    grid-column: 1 / -1; /* Yazıyı ortalar */
+}
+
+/* MOBİL AYARLAR */
+@media (max-width: 480px) {
+    #eczane-liste {
+        grid-template-columns: 1fr;
+    }
+    
+    #eczane-liste .isim {
+        font-size: 1.1rem;
+    }
+}
+#mahalle-listesi:empty, 
+#haber-liste:empty {
+    display: none;
+    /* Bunu silersen o hayalet kutu görünmez olur */
+border: 1px dashed #e67e22;
+}
+.panel:not([style*="display: block"]), 
+#giris-ekrani[style*="display: none"] {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+/* Ana Butonun Tasarımı */
+.main-btn {
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    padding: 15px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 300px;
+    
+    /* DEĞİŞİKLİK BURADA: 10px olan yeri 4px yaptık */
+    margin: 4px auto; 
+}
+
+/* Mouse ile üzerine gelince (Hover) */
+.main-btn:hover {
+    background: #ffffff;
+    transform: translateY(-3px); /* Hafif yukarı kalkma */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    border-color: #4285F4; /* Google mavisi ince bir çizgi */
+}
+
+/* Butona basıldığı an (Click) */
+.main-btn:active {
+    transform: translateY(1px);
+}
+
+/* Alt butonlar için (Kale, Manastır vb.) */
+.mini-btn {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mini-btn:hover {
+    background: #4285F4;
+    color: white;
+    border-color: #4285F4;
+}
+/* Beyaz ana kutunun CSS'ine şunu ekle (yoksa ekle) */
+.card-container {
+    position: relative; /* Saatin içeride kalması için bu şart */
+    padding-top:5px; /* Saate yer açmak için üstten biraz boşluk */
+}
+
+/* Saatin tasarımı */
+.kose-saat {
+    position: absolute;
+    top: -25px; /* Üstten iç boşluk */
+    right: -10px; /* Sağdan iç boşluk */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+    background: rgba(0, 0, 0, 0.05); /* Çok hafif gri arka plan */
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+/* Yemek listesi grid */
+.yemek-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Yemek kartları */
+.yemek-kart {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 15px;
+    border-left: 5px solid #f39c12;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.yemek-kart:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Başlık */
+.yemek-kart h3 {
+    margin-bottom: 8px;
+    color: #2c3e50;
+}
+
+/* Açıklama */
+.yemek-kart p {
+    font-size: 14px;
+    color: #7f8c8d;
+}
+/* Gezi listesi */
+.gezi-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Gezi kartları */
+.gezi-kart {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 15px;
+    border-left: 5px solid #8e44ad;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.gezi-kart:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Başlık */
+.gezi-kart h3 {
+    margin-bottom: 8px;
+    color: #2c3e50;
+}
+
+/* Açıklama */
+.gezi-kart p {
+    font-size: 14px;
+    color: #7f8c8d;
+}
+/* ===== GÜNCELLENMİŞ 3D FLIP KART STİLLERİ ===== */
+.gezi-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    padding: 10px 0 20px;
+}
+
+.flip-kart-wrapper {
+    width: 260px;
+    height: 390px;
+    perspective: 900px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.flip-kart-ic {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-kart-wrapper.cevrildi .flip-kart-ic {
+    transform: rotateY(180deg);
+}
+
+.flip-on,
+.flip-arka {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px; /* Padding biraz daraltıldı alan kazanmak için */
+    box-sizing: border-box;
+    text-align: center;
+    /* TAŞMAYI ENGELLEYEN KRİTİK EKLEME */
+    overflow: hidden; 
+}
+
+.flip-on {
+    background: linear-gradient(145deg, #1e3a5f, #2c5282);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.flip-arka {
+    background: linear-gradient(145deg, #c0392b, #e74c3c);
+    color: #fff;
+    transform: rotateY(180deg);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.flip-emoji {
+    font-size: 2.2em; /* Çok az küçültüldü */
+    margin-bottom: 4px;
+    flex-shrink: 0; /* Emojinin ezilmesini engeller */
+}
+
+/* Başlıklar ve Açıklamalar İçin Sınırlama */
+.flip-on h3, .flip-arka h3, .flip-arka p {
+    width: 100%;
+    margin: 0;
+    /* Çok uzun kelimeleri böler */
+    word-wrap: break-word;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+}
+
+.flip-on h3 {
+    font-size: 0.90em;
+    -webkit-line-clamp: 2; /* En fazla 2 satır gösterir */
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.flip-arka h3 {
+    font-size: 0.82em;
+    -webkit-line-clamp: 1; /* Arka yüz başlığı tek satır */
+    margin-bottom: 5px;
+}
+
+.flip-arka p {
+    font-size: 0.1em;
+    line-height: 1.4;
+    -webkit-line-clamp: 10; /* Açıklama en fazla 4 satır, sonra '...' koyar */
+    margin-bottom: 5px;
+}
+
+.flip-hint {
+    font-size: 0.65em;
+    opacity: 0.65;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+    .flip-kart-wrapper {
+        width: 140px;
+        height: 175px;
+    }
+    .flip-arka p {
+        -webkit-line-clamp: 3; /* Mobilde daha az satır */
+    }
+}
+/* ===== YEMEK PANELİ & FLIP KART TASARIMI ===== */
+.gezi-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    padding: 10px 0 20px;
+}
+
+.flip-kart-wrapper {
+    width: 155px; /* Yan yana daha iyi sığması için hafif daraltıldı */
+    height: 185px;
+    perspective: 1000px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.flip-kart-ic {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-kart-wrapper.cevrildi .flip-kart-ic {
+    transform: rotateY(180deg);
+}
+
+.flip-on, .flip-arka {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Üstten hizala */
+    padding: 15px 10px;
+    box-sizing: border-box;
+    text-align: center;
+    overflow: hidden; /* Dışarı sızmayı engeller */
+}
+
+/* Ön Yüz (Mavi Tonları) */
+.flip-on {
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Arka Yüz (Yemek Teması İçin Turuncu/Sıcak Tonlar) */
+.flip-arka {
+    background: linear-gradient(145deg, #d35400, #e67e22);
+    color: white;
+    transform: rotateY(180deg);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.flip-emoji {
+    font-size: 2.5em;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+/* Yazıların Sığdırılması İçin Kritik Ayarlar */
+.flip-on h3, .flip-arka h3 {
+    font-size: 0.95em;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+    line-height: 1.2;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Maksimum 2 satır başlık */
+    -webkit-box-orient: vertical;
+}
+
+.flip-arka p {
+    font-size: 0.75em;
+    line-height: 1.4;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.95);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 5; /* Açıklama çok uzunsa 5. satırda '...' koyar */
+    -webkit-box-orient: vertical;
+    word-wrap: break-word;
+}
+
+.flip-hint {
+    font-size: 0.65em;
+    margin-top: auto; /* Daima en alta iter */
+    opacity: 0.7;
+    font-style: italic;
+    padding-top: 5px;
+    flex-shrink: 0;
+}
+
+/* Mobil Düzenleme */
+@media (max-width: 480px) {
+    .flip-kart-wrapper {
+        width: 145px;
+        height: 175px;
+    }
+    .flip-arka p {
+        -webkit-line-clamp: 4; /* Mobilde alan azaldığı için 4 satır */
+    }
+}
+/* Ana Sayfa Kart Renkleri */
+
+/* Otobüs: Mavi/Lacivert */
+.ana-durak { background: linear-gradient(145deg, #2980b9, #3498db) !important; }
+.ana-durak-arka { background: linear-gradient(145deg, #1f4068, #2980b9) !important; }
+
+/* Eczane: Kırmızı/Pembe */
+.ana-eczane { background: linear-gradient(145deg, #c0392b, #e74c3c) !important; }
+.ana-eczane-arka { background: linear-gradient(145deg, #922b21, #c0392b) !important; }
+
+/* Haberler: Yeşil/Zümrüt */
+.ana-haber { background: linear-gradient(145deg, #27ae60, #2ecc71) !important; }
+.ana-haber-arka { background: linear-gradient(145deg, #1e8449, #27ae60) !important; }
+
+/* Hover Efekti (Opsiyonel: Masaüstünde hafif büyüme) */
+.flip-kart-wrapper:hover {
+    transform: scale(1.03);
+    transition: transform 0.3s ease;
+}
+
+/* Önceki verdiğim genel flip-kart CSS'leri burada da geçerlidir, 
+   ekstra olarak sadece renkleri ve bu hover efektini eklemeniz yeterli. */
+   /* Ana Sayfa Yeni Kart Renkleri */
+
+/* Yemek: Turuncu / Amber */
+.ana-yemek { 
+    background: linear-gradient(145deg, #e67e22, #f39c12) !important; 
+}
+.ana-yemek-arka { 
+    background: linear-gradient(145deg, #d35400, #e67e22) !important; 
+}
+
+/* Gezi: Mor / İndigo */
+.ana-gezi { 
+    background: linear-gradient(145deg, #8e44ad, #9b59b6) !important; 
+}
+.ana-gezi-arka { 
+    background: linear-gradient(145deg, #6c3483, #8e44ad) !important; 
+}
+
+/* Kartların ana sayfada daha geniş ve okunaklı durması için küçük ayar */
+.flip-on h3 {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.95em;
+}
+/* KAPSAYICI: Butonları yan yana dizer */
+.gezi-liste {
+    display: flex;
+    flex-wrap: wrap; /* Sığmazsa alt satıra geçer */
+    gap: 12px; /* Kartlar arası boşluk */
+    justify-content: center; /* Ortalar */
+    padding: 15px 5px;
+    max-width: 800px; /* Çok yayılmaması için sınırlama */
+    margin: 0 auto;
+}
+
+/* KART BOYUTLARI (Yan yana 2-3 tane sığması için optimize edildi) */
+.flip-kart-wrapper {
+    width: 150px; 
+    height: 180px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+/* RENKLER */
+.ana-durak, .ana-durak-arka { background: linear-gradient(145deg, #2980b9, #3498db) !important; }
+.ana-eczane, .ana-eczane-arka { background: linear-gradient(145deg, #c0392b, #e74c3c) !important; }
+.ana-haber, .ana-haber-arka { background: linear-gradient(145deg, #27ae60, #2ecc71) !important; }
+.ana-yemek, .ana-yemek-arka { background: linear-gradient(145deg, #e67e22, #f39c12) !important; }
+.ana-gezi, .ana-gezi-arka { background: linear-gradient(145deg, #8e44ad, #9b59b6) !important; }
+
+/* Mobilde Yan Yana 2 Tane Durması İçin Küçük Ayar */
+@media (max-width: 360px) {
+    .flip-kart-wrapper {
+        width: 140px;
+        height: 170px;
+    }
+    .gezi-liste {
+        gap: 8px;
+    }
+}
+/* Ana Kutu (Container) - Beyaz Arka Plan Kaldırıldı */
+#giris-ekrani {
+    padding: 20px;
+    width: 100%; /* Kartların yayılması için genişletildi */
+    max-width: 900px; /* Sayfa çok genişlemesin diye sınırlandı */
+    text-align: center;
+    /* background ve box-shadow kısımları silindi veya transparan yapıldı */
+    background: transparent; 
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+/* Başlık rengini beyaz arka plan kalktığı için beyaz yapalım (daha okunaklı olur) */
+#giris-ekrani h1 {
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin-bottom: 30px;
+}
+.gezi-liste {
+    display: flex;
+    flex-wrap: nowrap; /* Kartların alt satıra geçmesini tamamen engeller (Zorunlu tutar) */
+    gap: 10px; /* Kartlar arası boşluğu biraz daraltalım */
+    justify-content: center; 
+    padding: 20px 5px;
+    width: 100%; /* Sayfanın tüm genişliğini kullan */
+    max-width: 1000px; /* 5 kartın sığacağı kadar geniş bir alan */
+    margin: 0 auto;
+    overflow-x: auto; /* Eğer ekran çok küçükse yanlara kaydırılabilir yapar */
+}
+
+/* Kart boyutlarını bir miktar daha küçülterek yan yana sığmalarını kolaylaştıralım */
+.flip-kart-wrapper {
+    width: 145px; 
+    height: 180px;
+    flex-shrink: 0; /* Kartların genişliğinin bozulmasını engeller */
+}
+
+/* Mobilde yan yana 2 tane durması için ayar */
+@media (max-width: 480px) {
+    .flip-kart-wrapper {
+        width: calc(50% - 15px); /* Ekranın yarısını kapla, boşluğu düş */
+        min-width: 140px;
+        height: 175px;
+    }
+}
+
+/* Renk Geçişleri */
+.ana-durak, .ana-durak-arka { background: linear-gradient(145deg, #2980b9, #3498db) !important; }
+.ana-eczane, .ana-eczane-arka { background: linear-gradient(145deg, #c0392b, #e74c3c) !important; }
+.ana-haber, .ana-haber-arka { background: linear-gradient(145deg, #27ae60, #2ecc71) !important; }
+.ana-yemek, .ana-yemek-arka { background: linear-gradient(145deg, #e67e22, #f39c12) !important; }
+.ana-gezi, .ana-gezi-arka { background: linear-gradient(145deg, #8e44ad, #9b59b6) !important; }
+/* Video Konumlandırma */
+.video-arkaplan {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1; /* İçeriğin arkasında kalmasını sağlar */
+    overflow: hidden;
+}
+
+#bgVideo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    
+    /* BLUR EFEKTİ BURADA */
+    filter: blur(4px); /* 4px hafif bir blur sağlar, sayıyı artırarak bulanıklığı artırabilirsin */
+    
+    /* Videonun kenarlarında beyazlık oluşmaması için hafif büyütme */
+    scale: 1.05; 
+}
+
+/* Video Overlay (Videoyu karartmak için - Kartlar daha net görünsün diye) */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Siyahlık oranı (0.4'ü artırıp azaltabilirsin) */
+}
+
+.flip-on,
+.flip-arka {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    text-align: center;
+    
+    /* BEYAZ ÇERÇEVE BURADA */
+    border: 1.5px solid rgba(255, 255, 255, 0.8); /* Saf beyaz çok parlak gelirse 0.8 olan şeffaflığı düşürebilirsin */
+    
+    /* Çerçevenin daha iyi görünmesi için hafif bir iç parlama (isteğe bağlı) */
+    box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.1);
+}
+/* Saatlerin kare kutu tasarımı */
+.saat-kutusu {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1); /* Cam efekti */
+    color: white;
+    padding: 4px 10px;
+    margin: 3px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 0.9em;
+    min-width: 45px;
+    text-align: center;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Durak başlıkları (KAMPÜS, SABANCI vb.) */
+#detay-icerik b {
+    display: block;
+    margin-top: 20px;
+    color: #FFD700; /* Altın Sarısı başlıklar */
+    font-size: 1.1em;
+    text-transform: uppercase;
+    border-left: 3px solid #FFD700;
+    padding-left: 10px;
+}
+
+/* Detay ekranı kaydırma ayarı */
+#detay-ekrani {
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    color: white;
+}
+/* Saat yazıları beyaz olsun */
+span[style*="font-family: monospace"]{
+    color: white !important;
+}
+span[style*="font-family: monospace"]{
+    color: white !important;
+    background: #000;
+    border: 2px solid #333;
+    padding: 10px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-top: 6px;
+    line-height: 1.8;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
